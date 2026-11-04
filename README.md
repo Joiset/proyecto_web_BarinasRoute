@@ -87,7 +87,7 @@ docker compose run --rm web python manage.py createsuperuser
 docker compose up
 ```
 
-Una vez iniciado el contenedor, la aplicación estará disponible en tu navegador en:  
+  
 **http://localhost:8000**
 
 
