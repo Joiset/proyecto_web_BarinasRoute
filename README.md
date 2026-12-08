@@ -59,37 +59,52 @@ Es la fase práctica donde las especificaciones teóricas de diseño se traducen
 ### 1. Clonar el repositorio
 
 ```bash
-git clone [https://github.com/Joiset/proyecto_web_BarinasRoute.git](https://github.com/Joiset/proyecto_web_BarinasRoute.git)
+git clone https://github.com/Joiset/proyecto_web_BarinasRoute.git
 cd proyecto_web_BarinasRoute
+```
 
-``` 
-### Instalar dependencias del frontend (Vite.js)
+### 2. Instalar dependencias del frontend (Vite.js)
+
+```bash
 cd frontend
 npm install
 cd ..
+```
 
-### Construir la imagen del proyecto
+### 3. Construir la imagen del proyecto
+
+```bash
 docker compose build
+```
 
-### Ejecutar migraciones y cargar datos iniciales
+### 4. Ejecutar migraciones y cargar datos iniciales
+
+```bash
 docker compose run --rm web python manage.py migrate
 docker compose run --rm web python manage.py shell -c "import sembrar_datos"
+```
 
-### Crear usuario administrador
+### 5. Crear usuario administrador
 
+```bash
 docker compose run --rm web python manage.py createsuperuser
+```
 
-### Iniciar el servidor backend (Django REST API)
+### 6. Iniciar el servidor backend (Django REST API)
+
+```bash
 docker compose up
+```
 
 Disponible en: http://localhost:8000
 
-### Iniciar el servidor frontend (Vite.js + Leaflet)
+### 7. Iniciar el servidor frontend (Vite.js + Leaflet)
+
 En una segunda terminal, ejecuta:
 
+```bash
 cd frontend
-npm run dev  
+npm run dev
+```
 
-**http://localhost:5173**
-
-
+Disponible en: http://localhost:5173
