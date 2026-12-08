@@ -14,11 +14,18 @@ class PuntoInteres(models.Model):
         ('interes_general', 'Plazas y Sitios Públicos'),
     ]
 
+    ESTADOS = [
+        ('pendiente', 'Pendiente'),
+        ('aprobado', 'Aprobado'),
+        ('rechazado', 'Rechazado'),
+    ]
+
     nombre = models.CharField(max_length=120, help_text="Ej: UNELLEZ Barinas, Hospital Razetti, CC Cima")
     categoria = models.CharField(max_length=30, choices=CATEGORIAS, default='interes_general')
     descripcion = models.CharField(max_length=255, blank=True, null=True, help_text="Referencia popular o dirección corta")
     latitud = models.DecimalField(max_digits=9, decimal_places=6)
     longitud = models.DecimalField(max_digits=9, decimal_places=6)
+    estado = models.CharField(max_length=15, choices=ESTADOS, default='aprobado')
 
     class Meta:
         verbose_name = "Punto de Interés"
@@ -26,8 +33,7 @@ class PuntoInteres(models.Model):
         ordering = ['nombre']
 
     def __str__(self):
-        return self.nombre
-
+        return f"{self.nombre} ({self.get_estado_display()})"
 
 class Parada(models.Model):
     """Paradas físicas georreferenciadas con toponimia urbana."""
@@ -120,6 +126,8 @@ class ReporteIncidente(models.Model):
     descripcion = models.TextField()
     estado = models.CharField(max_length=15, choices=ESTADOS, default='pendiente')
     fecha_creacion = models.DateTimeField(auto_now_add=True)
+    latitud = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True, help_text="Latitud del incidente")
+    longitud = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True, help_text="Longitud del incidente")
 
     class Meta:
         verbose_name = "Reporte de Incidente"
