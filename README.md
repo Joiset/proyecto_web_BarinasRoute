@@ -42,52 +42,54 @@ En BarinasRoute Se delimitaron las reglas funcionales: radio máximo de 1.2 km p
 
 ### 3. Diseño de Software / Arquitectura (Software Design)
 
-Definición de la arquitectura tecnológica general: estructura modular desacoplada en Django, persistencia en base de datos relacional y contenedorización de servicios con Docker. Se asocia con las Pruebas de Integración, destinadas a comprobar la comunicación correcta entre los módulos del sistema y servicios externos. En BarinasRoute, se adoptó el patrón arquitectónico MVT de Django encapsulado en Docker y comunicado con la biblioteca Leaflet.js a través de endpoints JSON (/api/buscar/, /api/reportar/, /api/reportes-activos/), verificando mediante pruebas la correcta comunicación asíncrona entre las solicitudes del frontend en JavaScript y las respuestas del backend en Python sin bloqueos de seguridad.
+Definición de la arquitectura tecnológica general: estructura modular desacoplada con backend en Django / Django REST Framework (DRF), persistencia en base de datos relacional y frontend interactivo desarrollado en Vite.js con Leaflet.js. Se asocia con las Pruebas de Integración, destinadas a comprobar la comunicación correcta entre el cliente web y la API REST. En BarinasRoute, el frontend modular (`api.js`, `mapa.js`, `main.js` y `style.css`) consume de forma asíncrona mediante `fetch` los endpoints JSON (`/api/lineas/`, `/api/variantes/`, `/api/paradas/`, `/api/puntos-interes/` y `/api/incidentes/`), verificando mediante pruebas el trazado de rutas en el mapa, el cálculo de paradas cercanas, la geolocalización GPS y el envío de reportes e incidentes sin bloqueos de CORS ni errores de validación[cite: 6].
 
 ### 4. Diseño de Módulos (Module Design)
 
-Se refiere a la especificación técnica de bajo nivel de las clases, funciones, esquemas de tablas y algoritmos internos, cuya exactitud aislada se comprueba a través de las Pruebas Unitarias; en BarinasRoute, implicó estructurar las entidades del ORM con campos geoespaciales precisos (latitud y longitud), definir el enrutamiento en urls.py y programar la función matemática de Haversine en views.py, garantizando mediante pruebas unitarias la precisión del cálculo trigonométrico de distancias y la correcta integridad de los datos almacenados.   
+Se refiere a la especificación técnica de bajo nivel de las clases, funciones, esquemas de tablas y algoritmos internos, cuya exactitud aislada se comprueba a través de las Pruebas Unitarias; en BarinasRoute, implicó estructurar las entidades del ORM (`Linea`, `Variante`, `Parada`, `RutaParada`, `PuntoInteres` e `Incidente`) con coordenadas geoespaciales precisas (latitud y longitud), definir los serializadores y enrutamiento REST en Django, y programar en el cliente el cálculo matemático de distancias mediante la fórmula de Haversine para sugerir paradas cercanas a puntos emblemáticos y a la ubicación GPS del usuario[cite: 6].
 
 ### Punto de Inflexión: Codificación (Coding)
 
-Es la fase práctica donde las especificaciones teóricas de diseño se traducen en código fuente limpio bajo control de versiones; en BarinasRoute, representó la implementación en Python 3 sobre Django, la construcción visual de interfaces en HTML y Bootstrap, la automatización del esquema mediante migraciones de base de datos, la carga de datos iniciales con sembrar_datos.py y el rastreo de cambios en Git.
+Es la fase práctica donde las especificaciones teóricas de diseño se traducen en código fuente limpio bajo control de versiones; en BarinasRoute, representó la implementación de la API REST en Python 3 sobre Django, la construcción de la interfaz interactiva en Vite.js con Leaflet.js (panel lateral con pestañas, catálogos dinámicos y formularios de participación ciudadana), la automatización del esquema mediante migraciones de base de datos, la carga de datos iniciales y el rastreo de cambios en Git[cite: 6].
 
-### Despliegue Local con Docker
+---
 
-#### 1. Clonar el repositorio:
+## Despliegue Local con Docker
+
+### 1. Clonar el repositorio
+
 ```bash
 git clone [https://github.com/Joiset/proyecto_web_BarinasRoute.git](https://github.com/Joiset/proyecto_web_BarinasRoute.git)
 cd proyecto_web_BarinasRoute
-```
 
-#### 2. Instalar dependencias del frontend (Vite.js):
-```bash
+``` 
+### Instalar dependencias del frontend (Vite.js)
 cd frontend
 npm install
 cd ..
-```
 
-#### 3. Construir la imagen del proyecto:
-```bash
+### Construir la imagen del proyecto
 docker compose build
-```
 
-#### 4. Ejecutar migraciones de la base de datos:
-```bash
+### Ejecutar migraciones y cargar datos iniciales
 docker compose run --rm web python manage.py migrate
-```
+docker compose run --rm web python manage.py shell -c "import sembrar_datos"
 
-#### 5. Crear usuario administrador:
-```bash
+### Crear usuario administrador
+
 docker compose run --rm web python manage.py createsuperuser
-```
 
-#### 6. Iniciar el servidor:
-```bash
+### Iniciar el servidor backend (Django REST API)
 docker compose up
-```
 
-  
+Disponible en: http://localhost:8000
+
+### Iniciar el servidor frontend (Vite.js + Leaflet)
+En una segunda terminal, ejecuta:
+
+cd frontend
+npm run dev  
+
 **http://localhost:5173**
 
 
